@@ -6,6 +6,9 @@
 
 ---
 
+## График распределения меток и мейлстоунов
+![alt](https://github.com/Mnatsakan2004/project/blob/master/chart.png)
+
 # Task Estimation Model
 
 ## Priority
