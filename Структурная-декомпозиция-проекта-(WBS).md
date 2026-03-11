@@ -1,425 +1,456 @@
-# BookShelf Tracker
+# 📚 BookShelf Tracker
+## Task Backlog (Spiral Development Model)
 
-## Описание проекта
-**BookShelf Tracker** — персональный трекер чтения, позволяющий пользователям вести виртуальную книжную полку, отслеживать прогресс чтения, писать рецензии и получать рекомендации.
-
-Основная цель — создать универсальный инструмент для отслеживания книг независимо от формата (бумажные, электронные, аудиокниги).
-
----
-
-# Спиральная модель разработки
-
-Проект разрабатывается по **спиральной модели**, где каждая итерация включает:
-
-1. Планирование
-2. Анализ рисков
-3. Разработка
-4. Тестирование и оценку
-
-Каждый виток спирали расширяет функциональность системы.
+Проект разрабатывается по спиральной модели.  
+Каждая итерация включает анализ требований, проектирование, разработку и тестирование.
 
 ---
 
-# Итерация 1 — Концепция и архитектура
+# Task Estimation Model
 
-📅 Срок: 10 марта 2026 – 20 марта 2026
+## Priority
 
-## Задачи
-
-### Project Architecture
-**Описание**
-
-Проектирование общей архитектуры системы:
-- структура backend
-- мобильного приложения
-- REST API
-- базы данных
-
-**Labels**
-- architecture
-- backend
-- design
-
-**Milestone**
-- Iteration 1: Architecture
-
-**Relationships**
-- блокирует: Database Design
-- блокирует: API Specification
+| Priority | Description |
+|--------|-------------|
+| P0 | Критически важная задача для функционирования системы |
+| P1 | Важная функциональность |
+| P2 | Дополнительная функциональность или улучшения |
 
 ---
 
-### Database Design
+## Size
 
-**Описание**
+| Size | Description |
+|----|-------------|
+| S | Простая задача |
+| M | Средняя сложность |
+| L | Сложная задача |
 
-Разработка структуры базы данных.
+---
 
-Основные таблицы:
+## Estimate
+
+Estimate показывает **примерное время выполнения задачи**.
+
+Оценка формируется на основе:
+
+- сложности реализации
+- объёма кода
+- необходимости тестирования
+- интеграции с другими компонентами
+
+| Size | Estimate |
+|----|-----------|
+| S | 1–2 дня |
+| M | 3–5 дней |
+| L | 6–10 дней |
+
+Estimate включает:
+
+- разработку
+- тестирование
+- исправление ошибок
+- интеграцию
+
+---
+
+# 🔵 Milestone: Architecture
+📅 10.03.2026 – 20.03.2026
+
+---
+
+## TASK 1 — Project Requirements Analysis
+
+### Goal
+Определить функциональные и нефункциональные требования системы.
+
+### Expected Results
+- сформирован список требований
+- описаны пользовательские сценарии
+- создан документ требований
+
+### Acceptance Criteria
+- документ требований добавлен в репозиторий
+- определены ключевые функции системы
+- требования согласованы
+
+Priority: **P0**  
+Size: **M**  
+Estimate: **4 days**
+
+Start Date: **10.03.2026**  
+End Date: **13.03.2026**
+
+---
+
+## TASK 2 — System Architecture Design
+
+### Goal
+Разработать архитектуру приложения.
+
+### Expected Results
+- определены основные компоненты системы
+- выбраны технологии
+- создана архитектурная схема
+
+### Acceptance Criteria
+- архитектурная диаграмма создана
+- описаны взаимодействия компонентов
+
+Priority: **P0**  
+Size: **L**  
+Estimate: **7 days**
+
+Start Date: **11.03.2026**  
+End Date: **17.03.2026**
+
+Depends on: TASK 1
+
+---
+
+## TASK 3 — Database Design
+
+### Goal
+Разработать структуру базы данных.
+
+### Expected Results
+Созданы таблицы:
 
 - Users
 - Books
-- ReadingProgress
+- UserBooks
 - Reviews
 - Tags
+- BookTags
 
-**Labels**
-- database
-- backend
+### Acceptance Criteria
+- схема базы данных создана
+- определены связи между таблицами
 
-**Milestone**
-- Iteration 1: Architecture
+Priority: **P0**  
+Size: **M**  
+Estimate: **4 days**
 
-**Relationships**
-- зависит от: Project Architecture
+Start Date: **14.03.2026**  
+End Date: **18.03.2026**
 
----
-
-### API Specification
-
-**Описание**
-
-Разработка REST API:
-
-Основные endpoints:
-
-GET /books  
-POST /books  
-GET /users  
-POST /reviews  
-
-**Labels**
-
-- api
-- backend
-- design
-
-**Milestone**
-
-Iteration 1: Architecture
-
-**Relationships**
-
-- зависит от: Project Architecture
+Depends on: TASK 2
 
 ---
 
-# Итерация 2 — MVP
+## TASK 4 — REST API Specification
 
-📅 Срок: 21 марта 2026 – 30 апреля 2026
+### Goal
+Определить структуру REST API.
 
-Цель — реализовать **минимально жизнеспособный продукт (MVP)**.
+### Expected Results
+Список endpoints для взаимодействия frontend и backend.
 
----
+### Acceptance Criteria
+- описаны endpoints
+- определены параметры запросов
+- определены ответы API
 
-## Задачи
+Priority: **P0**  
+Size: **M**  
+Estimate: **4 days**
 
-### User Authentication
+Start Date: **15.03.2026**  
+End Date: **20.03.2026**
 
-**Описание**
-
-Реализация системы регистрации и входа пользователей.
-
-Функционал:
-
-- регистрация
-- вход
-- JWT авторизация
-
-**Labels**
-
-- backend
-- authentication
-
-**Milestone**
-
-MVP
+Depends on: TASK 2
 
 ---
 
-### Add Books Manually
-
-**Описание**
-
-Пользователь может добавлять книги вручную.
-
-Функции:
-
-- название
-- автор
-- описание
-- обложка
-
-**Labels**
-
-- feature
-- books
-
-**Milestone**
-
-MVP
+# 🟢 Milestone: MVP
+📅 21.03.2026 – 30.04.2026
 
 ---
 
-### Virtual Bookshelf
+## TASK 5 — User Registration and Authentication
 
-**Описание**
+### Goal
+Реализовать регистрацию и авторизацию пользователей.
 
-Отображение списка книг пользователя.
+### Expected Results
+Пользователь может создать аккаунт и войти в систему.
 
-Функции:
+### Acceptance Criteria
+- регистрация работает
+- авторизация работает
+- API защищён JWT
 
-- список книг
-- статус чтения
-- сортировка
+Priority: **P0**  
+Size: **M**  
+Estimate: **5 days**
 
-**Labels**
-
-- frontend
-- feature
-
-**Milestone**
-
-MVP
-
----
-
-### Reading Progress
-
-**Описание**
-
-Отслеживание прогресса чтения.
-
-Функции:
-
-- текущая страница
-- процент прочитанного
-- статус (reading / completed)
-
-**Labels**
-
-- feature
-- backend
-
-**Milestone**
-
-MVP
+Start Date: **21.03.2026**  
+End Date: **26.03.2026**
 
 ---
 
-# Итерация 3 — Расширение функционала
+## TASK 6 — User Profile
 
-📅 Срок: 1 мая 2026 – 25 мая 2026
+### Goal
+Создать профиль пользователя.
 
----
+### Expected Results
+Пользователь может просматривать информацию о себе и свои книги.
 
-## Задачи
+### Acceptance Criteria
+- профиль пользователя отображается
+- данные пользователя загружаются из базы
 
-### Google Books API Integration
+Priority: **P1**  
+Size: **S**  
+Estimate: **2 days**
 
-**Описание**
+Start Date: **27.03.2026**  
+End Date: **29.03.2026**
 
-Интеграция с API для автоматического получения информации о книге.
-
-Используется:
-
-Google Books API
-
-Функции:
-
-- поиск книги
-- автоматическое заполнение данных
-- загрузка обложки
-
-**Labels**
-
-- api
-- integration
-
-**Milestone**
-
-Release 1.0
+Depends on: TASK 5
 
 ---
 
-### Barcode Scanner
+## TASK 7 — Manual Book Adding
 
-**Описание**
+### Goal
+Добавление книг вручную.
 
-Добавление бумажных книг через сканирование штрих-кода.
+### Expected Results
+Пользователь может добавить книгу с основной информацией.
 
-Функции:
+### Acceptance Criteria
+- книга сохраняется в базе
+- книга отображается на полке
 
-- камера
-- распознавание ISBN
-- поиск книги
+Priority: **P0**  
+Size: **M**  
+Estimate: **4 days**
 
-**Labels**
-
-- mobile
-- feature
-
-**Milestone**
-
-Release 1.0
+Start Date: **30.03.2026**  
+End Date: **03.04.2026**
 
 ---
 
-### Tags System
+## TASK 8 — Virtual Bookshelf
 
-**Описание**
+### Goal
+Создать виртуальную книжную полку пользователя.
 
-Система тегов для организации библиотеки.
+### Expected Results
+Отображается список книг пользователя.
 
-Примеры:
+### Acceptance Criteria
+- книги отображаются
+- доступна сортировка
 
-- fiction
-- sci-fi
-- philosophy
+Priority: **P1**  
+Size: **M**  
+Estimate: **4 days**
 
-**Labels**
+Start Date: **04.04.2026**  
+End Date: **08.04.2026**
 
-- feature
-- backend
-
-**Milestone**
-
-Release 1.0
-
----
-
-### Reviews System
-
-**Описание**
-
-Пользователи могут писать рецензии на книги.
-
-Функции:
-
-- текст рецензии
-- рейтинг
-- редактирование
-
-**Labels**
-
-- feature
-- frontend
-- backend
-
-**Milestone**
-
-Release 1.0
+Depends on: TASK 7
 
 ---
 
-# Итерация 4 — Рекомендательная система
+## TASK 9 — Reading Progress Tracking
 
-📅 Срок: 26 мая 2026 – 10 июня 2026
+### Goal
+Реализовать отслеживание прогресса чтения.
 
----
+### Expected Results
+Пользователь может обновлять прогресс книги.
 
-## Задачи
+### Acceptance Criteria
+- прогресс сохраняется
+- отображается процент прочитанного
 
-### Recommendation System
+Priority: **P1**  
+Size: **M**  
+Estimate: **4 days**
 
-**Описание**
+Start Date: **09.04.2026**  
+End Date: **13.04.2026**
 
-Алгоритм рекомендаций на основе прочитанных книг.
-
-Методы:
-
-- анализ тегов
-- анализ жанров
-- similarity
-
-**Labels**
-
-- ai
-- recommendation
-
-**Milestone**
-
-Release 1.0
+Depends on: TASK 7
 
 ---
 
-### UI/UX Improvements
-
-**Описание**
-
-Улучшение интерфейса приложения.
-
-Функции:
-
-- улучшенная навигация
-- улучшение дизайна
-- удобный просмотр книг
-
-**Labels**
-
-- ui
-- ux
-- frontend
-
-**Milestone**
-
-Release 1.0
+# 🟡 Milestone: Release 1.0
+📅 01.05.2026 – 25.05.2026
 
 ---
 
-# Road Map
+## TASK 10 — Google Books API Integration
 
-## Phase 1 — Architecture
+### Goal
+Интегрировать Google Books API.
 
-Март 2026
+### Expected Results
+Автоматическое получение информации о книгах.
 
-- архитектура системы
-- проектирование БД
-- проектирование API
+### Acceptance Criteria
+- API возвращает данные
+- данные сохраняются в базе
 
----
+Priority: **P1**  
+Size: **L**  
+Estimate: **7 days**
 
-## Phase 2 — MVP
-
-Март – Апрель 2026
-
-- регистрация пользователей
-- добавление книг
-- виртуальная полка
-- прогресс чтения
+Start Date: **01.05.2026**  
+End Date: **08.05.2026**
 
 ---
 
-## Phase 3 — Feature Expansion
+## TASK 11 — Book Search
 
-Май 2026
+### Goal
+Добавить поиск книг.
 
-- интеграция Google Books
-- сканер штрих-кодов
-- система тегов
-- рецензии
+### Expected Results
+Пользователь может искать книги по названию или автору.
 
----
+### Acceptance Criteria
+- поиск работает
+- результаты отображаются
 
-## Phase 4 — Intelligent Features
+Priority: **P1**  
+Size: **M**  
+Estimate: **3 days**
 
-Май – Июнь 2026
-
-- рекомендательная система
-- улучшение интерфейса
-
----
-
-# Потенциальные риски
-
-- конкуренция с Goodreads
-- ограничения API
-- сложность реализации рекомендаций
+Start Date: **09.05.2026**  
+End Date: **12.05.2026**
 
 ---
 
-# Потенциальные пользователи
+## TASK 12 — Barcode Scanner
 
-- активные читатели
-- участники книжных клубов
-- библиотекари
+### Goal
+Добавить возможность сканирования штрих-кода книги.
+
+### Expected Results
+Книга автоматически добавляется после сканирования.
+
+### Acceptance Criteria
+- камера работает
+- ISBN распознаётся
+
+Priority: **P1**  
+Size: **L**  
+Estimate: **7 days**
+
+Start Date: **13.05.2026**  
+End Date: **20.05.2026**
+
+---
+
+## TASK 13 — Tags System
+
+### Goal
+Создать систему тегов.
+
+### Expected Results
+Пользователь может добавлять теги к книгам.
+
+### Acceptance Criteria
+- теги сохраняются
+- фильтрация по тегам работает
+
+Priority: **P2**  
+Size: **M**  
+Estimate: **4 days**
+
+Start Date: **21.05.2026**  
+End Date: **24.05.2026**
+
+---
+
+## TASK 14 — Reviews System
+
+### Goal
+Добавить рецензии на книги.
+
+### Expected Results
+Пользователь может писать отзывы и ставить рейтинг.
+
+### Acceptance Criteria
+- рецензии сохраняются
+- рейтинг отображается
+
+Priority: **P2**  
+Size: **M**  
+Estimate: **4 days**
+
+Start Date: **22.05.2026**  
+End Date: **26.05.2026**
+
+---
+
+# 🔴 Milestone: Release 2.0
+📅 26.05.2026 – 10.06.2026
+
+---
+
+## TASK 15 — Recommendation System
+
+### Goal
+Разработать систему рекомендаций книг.
+
+### Expected Results
+Пользователь получает рекомендации.
+
+### Acceptance Criteria
+- рекомендации отображаются
+- алгоритм использует теги и историю чтения
+
+Priority: **P2**  
+Size: **L**  
+Estimate: **8 days**
+
+Start Date: **27.05.2026**  
+End Date: **05.06.2026**
+
+---
+
+## TASK 16 — Reading Statistics
+
+### Goal
+Добавить статистику чтения.
+
+### Expected Results
+Пользователь видит аналитику своей активности.
+
+### Acceptance Criteria
+- отображается количество прочитанных книг
+- отображается количество страниц
+
+Priority: **P2**  
+Size: **M**  
+Estimate: **4 days**
+
+Start Date: **01.06.2026**  
+End Date: **05.06.2026**
+
+---
+
+## TASK 17 — UI/UX Improvements
+
+### Goal
+Улучшить интерфейс приложения.
+
+### Expected Results
+Приложение становится удобнее и современнее.
+
+### Acceptance Criteria
+- улучшена навигация
+- улучшен дизайн полки
+
+Priority: **P2**  
+Size: **M**  
+Estimate: **4 days**
+
+Start Date: **03.06.2026**  
+End Date: **08.06.2026**
